@@ -122,9 +122,9 @@ func TestScanTokens(t *testing.T) {
 		buf := bytes.Buffer{}
 		scanner := Scanner{
 			source: c.input,
-			errW:   &buf,
+			stdErr: &buf,
 		}
-		got := scanner.scanTokens()
+		got := scanner.ScanTokens()
 		if diff := cmp.Diff(c.want, got); diff != "" {
 			t.Errorf("mismatch (-want +got):\n%s", diff)
 		}
