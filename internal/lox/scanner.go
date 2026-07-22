@@ -17,6 +17,13 @@ type Scanner struct {
 	stdErr  io.Writer
 }
 
+func NewScanner(source string, stdErr io.Writer) *Scanner {
+	return &Scanner{
+		source: source,
+		stdErr: stdErr,
+	}
+}
+
 func (s *Scanner) ScanTokens() []Token {
 	for !s.isAtEnd() {
 		s.start = s.current
