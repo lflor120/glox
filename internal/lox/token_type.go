@@ -1,5 +1,9 @@
 package lox
 
+import (
+	"fmt"
+)
+
 type TokenType int
 
 const (
@@ -51,3 +55,57 @@ const (
 
 	EOF
 )
+
+// makes printing out alot easier
+var tokenTypeNames = map[TokenType]string{
+	LeftParen:  "LeftParen",
+	RightParen: "RightParen",
+	LeftBrace:  "LeftBrace",
+	RightBrace: "RightBrace",
+	Comma:      "Comma",
+	Dot:        "Dot",
+	Minus:      "Minus",
+	Plus:       "Plus",
+	Semicolon:  "Semicolon",
+	Slash:      "Slash",
+	Star:       "Star",
+
+	Bang:         "Bang",
+	BangEqual:    "BangEqual",
+	Equal:        "Equal",
+	EqualEqual:   "EqualEqual",
+	Greater:      "Greater",
+	GreaterEqual: "GreaterEqual",
+	Less:         "Less",
+	LessEqual:    "LessEqual",
+
+	Identifier: "Identifier",
+	String:     "String",
+	Number:     "Number",
+
+	And:    "And",
+	Class:  "Class",
+	Else:   "Else",
+	False:  "False",
+	Fun:    "Fun",
+	For:    "For",
+	If:     "If",
+	Nil:    "Nil",
+	Or:     "Or",
+	Print:  "Print",
+	Return: "Return",
+	Super:  "Super",
+	This:   "This",
+	True:   "True",
+	Var:    "Var",
+	While:  "While",
+
+	EOF: "EOF",
+}
+
+func (t TokenType) String() string {
+	if name, ok := tokenTypeNames[t]; ok {
+		return name
+	}
+	return fmt.Sprintf("TokenType(%d)", int(t))
+}

@@ -12,5 +12,5 @@ type Token struct {
 }
 
 func (t *Token) String() string {
-	return fmt.Sprintf("%d %s %s", t.TokenType, t.Lexeme, t.Literal)
+	return fmt.Sprintf("Token type: %s Lexeme: %s Literal: %v", t.TokenType.String(), t.Lexeme, t.Literal)
 }
