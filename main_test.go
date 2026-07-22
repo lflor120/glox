@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"strings"
 	"testing"
 )
 
@@ -13,9 +14,15 @@ func TestRun(t *testing.T) {
 		want  string
 	}{
 		{
-			name:  "simple stream of input",
-			input: "hello world",
-			want:  "hello\nworld\n",
+			name:  "simple print statement",
+			input: `print "hello world"`,
+			// not crazy about using the backticks here since the string indenetation would
+			// be flushed to the left
+			want: strings.Join([]string{
+				`Token type: Print Lexeme: print Literal: <nil>`,
+				`Token type: String Lexeme: "hello world" Literal: hello world`,
+				"",
+			}, "\n"),
 		},
 	}
 	for _, c := range cases {
