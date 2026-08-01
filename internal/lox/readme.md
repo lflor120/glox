@@ -1,10 +1,10 @@
 # notes
 
 # Lexemes and Tokens and Scanning
-**Lexemes**: raw substrings of source
-**Token Types**: we have type of lexemes so that when we are at important keywords, we know what to do.
-**Lexical Grammar**: the rules that determine how a particular language groups characters into lexemes
-**Maximal Munch**: a way to ensure that when you are lexing a stream of characters, you get the longest possible sequence before identifying your token. For example:
+**Lexemes**: raw substrings of source<br>
+**Token Types**: we have type of lexemes so that when we are at important keywords, we know what to do.<br>
+**Lexical Grammar**: the rules that determine how a particular language groups characters into lexemes<br>
+**Maximal Munch**: a way to ensure that when you are lexing a stream of characters, you get the longest possible sequence before identifying your token. For example:<br>
 ```go
 boolFlag := true
 ```
