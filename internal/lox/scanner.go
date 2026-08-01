@@ -7,12 +7,15 @@ import (
 )
 
 type Scanner struct {
+	// full source code
 	source string
+	// all the tokens in the above source code
 	tokens []Token
 	// the first character of lexeme being scanned
 	start int
 	// the current character of the lexeme that is being scanned
 	current int
+	// the line in which we are at within the entire source
 	line    int
 	stdErr  io.Writer
 }
@@ -116,6 +119,8 @@ func (s *Scanner) scanToken() {
 	}
 }
 
+// parses out the lexeme from start:current
+// and adds a token with parsed lexeme and passed token type
 func (s *Scanner) addToken(t TokenType, lit any) {
 	lex := s.source[s.start:s.current]
 	s.tokens = append(s.tokens, Token{
@@ -126,6 +131,7 @@ func (s *Scanner) addToken(t TokenType, lit any) {
 	})
 }
 
+// returns the current character and increments our s.current to the next char
 func (s *Scanner) advance() rune {
 	curr := rune(s.source[s.current])
 	s.current++
@@ -141,6 +147,8 @@ func (s *Scanner) error(line int, msg string) {
 	s.stdErr.Write([]byte(stdErr))
 }
 
+// checks if the "next" character is equal to expected. If so
+// we return true and increment our current marker
 func (s *Scanner) match(expected rune) bool {
 	if s.isAtEnd() {
 		return false
@@ -152,6 +160,7 @@ func (s *Scanner) match(expected rune) bool {
 	return true
 }
 
+// get the "next" character but do not increment s.current
 func (s *Scanner) peek() rune {
 	if s.isAtEnd() {
 		return 0
@@ -159,7 +168,9 @@ func (s *Scanner) peek() rune {
 	return rune(s.source[s.current])
 }
 
+// loops through source until we reach the closing " symbol
 func (s *Scanner) string() {
+	// loop until the next character is "
 	for s.peek() != '"' && !s.isAtEnd() {
 		if s.peek() == '\n' {
 			s.line++
@@ -173,6 +184,7 @@ func (s *Scanner) string() {
 	}
 
 	s.advance()
+	// skip the " at both the start and end of the string
 	strLit := s.source[s.start+1 : s.current-1]
 	s.addToken(String, strLit)
 }
@@ -181,11 +193,14 @@ func (s *Scanner) isDigit(n rune) bool {
 	return n >= '0' && n <= '9'
 }
 
+// scans the source from start until we reach the end of a number
 func (s *Scanner) number() {
+	// loop as long as the next character is a digit
 	for s.isDigit(s.peek()) {
 		s.advance()
 	}
-
+	
+	// if we are parsing a float, get the remaining numbers after decimal
 	if s.peek() == '.' && s.isDigit(s.peekNext()) {
 		s.advance()
 
@@ -233,6 +248,9 @@ var keywords = map[string]TokenType{
 	"while":  While,
 }
 
+// parses stream of text that does not match a single or double symbol.
+// in this case we parse the lexeme and identify if it is a reserved keyword
+// or an identifier.
 func (s *Scanner) identifier() {
 	for s.isAlphaNumeric(s.peek()) {
 		s.advance()
