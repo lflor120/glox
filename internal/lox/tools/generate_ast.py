@@ -22,6 +22,15 @@ def get_same_fields(fields: List[str]) -> dict[str, List[str]]:
         same[ft].append(fn.capitalize())
     return same
 
+def define_visitor(types: List[str]) -> str:
+    contents = "type Visitor interface {\n"
+    for t in types:
+        tn = t.split(":")[0].strip()
+        param = tn[0].lower()
+        contents += f"\tVisit{tn}({param} *{tn})\n"
+    contents += "}\n"
+    return contents
+
 
 def define_type(class_name: str, fields: List[str]) -> str:
     fm = get_same_fields(fields)
@@ -30,14 +39,22 @@ def define_type(class_name: str, fields: List[str]) -> str:
     for p, t in cm.items():
         f = ",".join(p)
         contents += f"\t{f} {t}\n"
-    return contents + "}"
+    contents += "}\n"
+    
+    # add accept function
+    p = class_name[0].lower()
+    contents += f"func ({p} *{class_name}) Accept(v Visitor)" + "{\n"
+    contents += f"\tv.Visit{class_name}({p})"
+    contents += "\n}\n\n"
+    return contents
 
 def define_ast(types: List[str]) -> str:
     contents = "package lox\n\n"
+    contents += define_visitor(types)
     for body in types:
         class_name = body.split(":")[0].strip()
         fields = body.split(":")[1].strip()
-        contents += define_type(class_name, fields) + "\n"
+        contents += define_type(class_name, fields)
     return contents
 
 ast_types = define_ast([
